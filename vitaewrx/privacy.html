@@ -47,6 +47,14 @@
       color: var(--text);
     }
 
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 44px;
+      max-width: 180px;
+      object-fit: contain;
+    }
+
     .language-switcher {
       display: flex;
       gap: 8px;
@@ -107,6 +115,16 @@
     li { margin-bottom: 12px; }
     a { color: var(--primary); }
 
+    footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer a { font-weight: 700; }
+
     [dir="rtl"] {
       font-family: Tahoma, Arial, Helvetica, sans-serif;
     }
@@ -116,13 +134,15 @@
       main { width: calc(100% - 24px); margin-top: 12px; }
       .language-content { padding: 20px 16px; }
       .language-switcher button { min-width: 72px; padding-inline: 10px; }
-      .brand { font-size: 1rem; }
+      .brand-logo { height: 38px; max-width: 150px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">VitaeWrx</div>
+    <div class="brand">
+      <img class="brand-logo" src="vitaeWrx-logo.jpeg" alt="VitaeWrx">
+    </div>
     <nav class="language-switcher" aria-label="Language selection">
       <button type="button" id="en-button" data-language="en" aria-controls="en-content" aria-pressed="true">English</button>
       <button type="button" id="ar-button" data-language="ar" aria-controls="ar-content" aria-pressed="false">العربية</button>
@@ -220,6 +240,12 @@
       <p>هذه الوثيقة إشعار خصوصية عام للمشروع وليست استشارة قانونية. ينبغي لمشغّل التطبيق التحقق منها ومواءمتها مع التطبيق المنشور والجهات/تدفقات البيانات الفعلية والقانون المعمول به قبل نشرها للمستخدمين.</p>
     </article>
   </main>
+
+  <footer>
+    <span>WorxSolutions &copy; 2026</span>
+    &nbsp;-&nbsp;
+    <span>Contact: <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a></span>
+  </footer>
 
   <script>
     const buttons = document.querySelectorAll('.language-switcher button');
