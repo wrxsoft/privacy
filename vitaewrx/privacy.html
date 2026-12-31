@@ -1,70 +1,256 @@
-# Privacy Policy | سياسة الخصوصية
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitaeWrx Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #dbe3ec;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+    }
 
-**Last updated: December 30, 2026 | آخر تحديث: 30 ديسمبر 2026**
+    * { box-sizing: border-box; }
 
-This policy describes the types of information VitaeWrx may process based on features enabled in the app and its configured services. The actual data flow can vary by deployment, account status, region, and feature. Review the current app configuration before relying on this document as a complete description of a particular deployment.
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+    }
 
-توضح هذه السياسة أنواع المعلومات التي قد يعالجها VitaeWrx بحسب الميزات المفعّلة والخدمات التي جرى إعدادها. وقد تختلف معالجة البيانات الفعلية باختلاف النشر وحالة الحساب والمنطقة والميزة. يُرجى مراجعة إعداد التطبيق الحالي قبل اعتبار هذه الوثيقة وصفًا كاملًا لنشر محدد.
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px max(20px, calc((100% - 980px) / 2));
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
 
-## 1. Information we may process | ١. المعلومات التي قد نعالجها
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-- **Account and profile information:** email, name, preferred language, country/region, account identifiers, and profile or sign-in-provider avatar details where available. | **معلومات الحساب والملف الشخصي:** البريد الإلكتروني والاسم واللغة المفضلة والبلد/المنطقة ومعرّفات الحساب وصورة الملف الشخصي أو بياناتها من مزود تسجيل الدخول عند توفرها.
-- **Career materials and inputs:** CV content or selected CV files, file names, target roles, user-provided LinkedIn profile/export labels or URLs, and information you enter into assessments or career tools. The app's data model indicates user-provided LinkedIn references; it does not describe automated LinkedIn scraping. | **المواد والمدخلات المهنية:** محتوى السيرة الذاتية أو ملفاتها المختارة وأسماؤها والأدوار المستهدفة وتسميات أو روابط LinkedIn التي تقدمها أنت والمعلومات التي تدخلها في التقييمات والأدوات المهنية. يشير نموذج بيانات التطبيق إلى مراجع LinkedIn التي يقدمها المستخدم، ولا يصف جمعًا آليًا من LinkedIn.
-- **Assessment and report data:** assessment answers and scores, career/personality profile outputs, fit and ATS indicators, skill-gap notes, and generated reports. Some assessment functionality is designed to work offline; when you use account sync or online services, related information may be transmitted and stored remotely. | **بيانات التقييم والتقارير:** إجابات التقييمات ودرجاتها ونتائج ملفات الشخصية المهنية/السلوكية ومؤشرات الملاءمة وATS وملاحظات فجوات المهارات والتقارير. صُممت بعض وظائف التقييم للعمل دون اتصال؛ وعند استخدام مزامنة الحساب أو الخدمات المتصلة، قد تُرسل المعلومات ذات الصلة وتُخزن عن بُعد.
-- **AI feature inputs:** prompts and relevant career context that you submit to Ask Vitae or another enabled AI-backed feature, plus generated responses and service-usage/quota information. Do not submit sensitive information unless necessary. | **مدخلات ميزات الذكاء الاصطناعي:** الأسئلة والسياق المهني ذي الصلة الذي ترسله إلى «اسأل Vitae» أو ميزة أخرى مدعومة بالذكاء الاصطناعي، إضافةً إلى الردود ومعلومات استخدام الخدمة/الحصص. لا ترسل معلومات حساسة إلا عند الضرورة.
-- **Payment and support records:** plan/tier, payment provider, transaction references and payment review/activation details. Payment is handled through configured third-party channels; the app's records may retain transaction metadata. | **سجلات الدفع والدعم:** الخطة/الفئة ومزود الدفع ومراجع المعاملات وتفاصيل مراجعة الدفع/التفعيل. تتم المدفوعات عبر قنوات خارجية مُعدة، وقد يحتفظ التطبيق ببيانات وصفية عن المعاملة.
-- **Technical and service data:** device/network requests, diagnostic and service status data, and security or quota events needed to operate the app. This policy does not claim that every deployment collects analytics or advertising identifiers. | **البيانات التقنية وبيانات الخدمة:** طلبات الجهاز/الشبكة وبيانات التشخيص وحالة الخدمة وأحداث الأمان أو حدود الاستخدام اللازمة لتشغيل التطبيق. لا تفترض هذه السياسة أن كل نشر يجمع بيانات تحليلات أو معرّفات إعلانية.
+    .language-switcher {
+      display: flex;
+      gap: 8px;
+    }
 
-## 2. How information may be used | ٢. كيفية استخدام المعلومات
+    .language-switcher button {
+      min-width: 84px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-We may use information to provide authentication and account features; run career assessments and generate reports; compare roles and skills with configured benchmark services; respond to AI feature requests; synchronize or display your saved history; apply plan limits and process subscription records; protect, troubleshoot, and improve the service; and meet legal obligations.
+    .language-switcher button[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
 
-قد نستخدم المعلومات لتوفير تسجيل الدخول وميزات الحساب؛ وإجراء التقييمات المهنية وإنشاء التقارير؛ ومقارنة الأدوار والمهارات بخدمات المعايير المُعدة؛ والاستجابة لطلبات ميزات الذكاء الاصطناعي؛ ومزامنة السجل المحفوظ أو عرضه؛ وتطبيق حدود الخطط ومعالجة سجلات الاشتراك؛ وحماية الخدمة واستكشاف الأعطال وتحسينها؛ والوفاء بالالتزامات القانونية.
+    main {
+      width: min(980px, calc(100% - 40px));
+      margin: 24px auto 48px;
+    }
 
-## 3. Services and disclosures | ٣. الخدمات ومشاركة البيانات
+    .language-content {
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
 
-Depending on configuration and the feature you use, information may be processed by:
+    .language-content[hidden] { display: none; }
 
-بحسب الإعداد والميزة المستخدمة، قد تعالج المعلومات الجهات التالية:
+    h1 {
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
 
-- **Supabase** for authentication, profile, database, and backend functions. | **Supabase** للمصادقة والملف الشخصي وقاعدة البيانات ووظائف الخلفية.
-- **Cloudflare Worker** and the configured AI service for career evaluation or AI-backed features. | **Cloudflare Worker** وخدمة الذكاء الاصطناعي المُعدة للتقييم المهني أو الميزات المدعومة بالذكاء الاصطناعي.
-- **O*NET and ESCO services** when occupational reference data is requested. | **خدمات O*NET وESCO** عند طلب بيانات المهن المرجعية.
-- **Google or LinkedIn** if you choose a supported social sign-in provider. | **Google أو LinkedIn** إذا اخترت مزود تسجيل دخول اجتماعيًا مدعومًا.
-- **Buy Me a Coffee and, in Egypt where enabled, InstaPay** for payment or transaction verification. | **Buy Me a Coffee، وInstaPay في مصر عند تفعيله** للدفع أو التحقق من المعاملات.
+    .updated {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-These providers process data under their own terms and privacy policies. We may also disclose information when legally required or necessary to protect users, the service, or our rights. We do not describe the app as selling personal data. We do not control the independent practices of third-party providers.
+    h2 {
+      margin-top: 32px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.35;
+    }
 
-تعالج هذه الجهات البيانات وفق شروطها وسياسات الخصوصية الخاصة بها. وقد نكشف المعلومات عند وجود متطلب قانوني أو لحماية المستخدمين أو الخدمة أو حقوقنا. لا نصف التطبيق بأنه يبيع البيانات الشخصية، ولا نتحكم في ممارسات الجهات الخارجية المستقلة.
+    ul { padding-inline-start: 24px; }
+    li { margin-bottom: 12px; }
+    a { color: var(--primary); }
 
-## 4. Storage, security, and retention | ٤. التخزين والأمان والاحتفاظ
+    [dir="rtl"] {
+      font-family: Tahoma, Arial, Helvetica, sans-serif;
+    }
 
-Some preferences, assessment data, session information, or chat archives may be stored locally on your device. Account-linked profiles, assessments, reports, and related records may be stored in the configured Supabase project. Security controls include authenticated access and database row-level policies in the repository schema, but no method of storage or transmission is completely secure. Do not share credentials or upload information you are not authorized to provide.
+    @media (max-width: 640px) {
+      header { padding-inline: 16px; }
+      main { width: calc(100% - 24px); margin-top: 12px; }
+      .language-content { padding: 20px 16px; }
+      .language-switcher button { min-width: 72px; padding-inline: 10px; }
+      .brand { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">VitaeWrx</div>
+    <nav class="language-switcher" aria-label="Language selection">
+      <button type="button" id="en-button" data-language="en" aria-controls="en-content" aria-pressed="true">English</button>
+      <button type="button" id="ar-button" data-language="ar" aria-controls="ar-content" aria-pressed="false">العربية</button>
+    </nav>
+  </header>
 
-قد تُخزن بعض التفضيلات أو بيانات التقييم أو معلومات الجلسة أو أرشيفات المحادثة محليًا على جهازك. وقد تُخزن الملفات الشخصية والتقييمات والتقارير والسجلات المرتبطة بالحساب في مشروع Supabase المُعد. تتضمن ضوابط الأمان المصادقة وسياسات الوصول على مستوى الصفوف في مخطط المستودع، لكن لا توجد وسيلة تخزين أو نقل آمنة بالكامل. لا تشارك بيانات الدخول ولا ترفع معلومات غير مخول لك تقديمها.
+  <main>
+    <article id="en-content" class="language-content" lang="en" dir="ltr">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 30, 2026</p>
 
-Retention depends on the feature and deployment. Data may remain while your account or records are active, until deleted, or as needed for security, payment reconciliation, legal compliance, and backups. The repository does not establish a universal retention period. To request account/data deletion or ask about retention, contact us; we will handle the request subject to applicable law and operational/legal requirements. Deleting the app may not delete server-side records.
+      <p>This policy describes the types of information VitaeWrx may process based on features enabled in the app and its configured services. The actual data flow can vary by deployment, account status, region, and feature. Review the current app configuration before relying on this document as a complete description of a particular deployment.</p>
 
-تعتمد مدة الاحتفاظ على الميزة والنشر. قد تبقى البيانات ما دام الحساب أو السجل نشطًا، أو حتى حذفها، أو للمدة اللازمة للأمان ومطابقة المدفوعات والامتثال القانوني والنسخ الاحتياطية. لا يحدد المستودع مدة احتفاظ موحدة. لطلب حذف الحساب/البيانات أو الاستفسار عن مدة الاحتفاظ، تواصل معنا؛ وسنتعامل مع الطلب وفق القانون والمتطلبات التشغيلية/القانونية. حذف التطبيق لا يعني بالضرورة حذف السجلات من الخوادم.
+      <h2>1. Information we may process</h2>
+      <ul>
+        <li><strong>Account and profile information:</strong> email, name, preferred language, country/region, account identifiers, and profile or sign-in-provider avatar details where available.</li>
+        <li><strong>Career materials and inputs:</strong> CV content or selected CV files, file names, target roles, user-provided LinkedIn profile/export labels or URLs, and information you enter into assessments or career tools. The app's data model indicates user-provided LinkedIn references; it does not describe automated LinkedIn scraping.</li>
+        <li><strong>Assessment and report data:</strong> assessment answers and scores, career/personality profile outputs, fit and ATS indicators, skill-gap notes, and generated reports. Some assessment functionality is designed to work offline; when you use account sync or online services, related information may be transmitted and stored remotely.</li>
+        <li><strong>AI feature inputs:</strong> prompts and relevant career context that you submit to Ask Vitae or another enabled AI-backed feature, plus generated responses and service-usage/quota information. Do not submit sensitive information unless necessary.</li>
+        <li><strong>Payment and support records:</strong> plan/tier, payment provider, transaction references and payment review/activation details. Payment is handled through configured third-party channels; the app's records may retain transaction metadata.</li>
+        <li><strong>Technical and service data:</strong> device/network requests, diagnostic and service status data, and security or quota events needed to operate the app. This policy does not claim that every deployment collects analytics or advertising identifiers.</li>
+      </ul>
 
-## 5. Your choices and rights | ٥. خياراتك وحقوقك
+      <h2>2. How information may be used</h2>
+      <p>We may use information to provide authentication and account features; run career assessments and generate reports; compare roles and skills with configured benchmark services; respond to AI feature requests; synchronize or display your saved history; apply plan limits and process subscription records; protect, troubleshoot, and improve the service; and meet legal obligations.</p>
 
-You can choose whether to create an account, provide optional career inputs, use connected features, or use offline assessment functionality where available. You can sign out and manage device-stored data using app/device controls. Depending on your location, you may have rights to access, correct, export, restrict, or delete personal information. Contact us to submit a request or raise a privacy concern.
+      <h2>3. Services and disclosures</h2>
+      <p>Depending on configuration and the feature you use, information may be processed by:</p>
+      <ul>
+        <li><strong>Supabase</strong> for authentication, profile, database, and backend functions.</li>
+        <li><strong>Cloudflare Worker</strong> and the configured AI service for career evaluation or AI-backed features.</li>
+        <li><strong>O*NET and ESCO services</strong> when occupational reference data is requested.</li>
+        <li><strong>Google or LinkedIn</strong> if you choose a supported social sign-in provider.</li>
+        <li><strong>Buy Me a Coffee and, in Egypt where enabled, InstaPay</strong> for payment or transaction verification.</li>
+      </ul>
+      <p>These providers process data under their own terms and privacy policies. We may also disclose information when legally required or necessary to protect users, the service, or our rights. We do not describe the app as selling personal data. We do not control the independent practices of third-party providers.</p>
 
-يمكنك اختيار إنشاء حساب أو تقديم مدخلات مهنية اختيارية أو استخدام الميزات المتصلة أو استخدام التقييمات دون اتصال عند توفرها. يمكنك تسجيل الخروج وإدارة البيانات المخزنة على الجهاز باستخدام إعدادات التطبيق/الجهاز. وبحسب موقعك، قد يكون لك حق الوصول إلى المعلومات الشخصية أو تصحيحها أو تصديرها أو تقييدها أو حذفها. تواصل معنا لتقديم طلب أو طرح استفسار متعلق بالخصوصية.
+      <h2>4. Storage, security, and retention</h2>
+      <p>Some preferences, assessment data, session information, or chat archives may be stored locally on your device. Account-linked profiles, assessments, reports, and related records may be stored in the configured Supabase project. Security controls include authenticated access and database row-level policies in the repository schema, but no method of storage or transmission is completely secure. Do not share credentials or upload information you are not authorized to provide.</p>
+      <p>Retention depends on the feature and deployment. Data may remain while your account or records are active, until deleted, or as needed for security, payment reconciliation, legal compliance, and backups. The repository does not establish a universal retention period. To request account/data deletion or ask about retention, contact us; we will handle the request subject to applicable law and operational/legal requirements. Deleting the app may not delete server-side records.</p>
 
-## 6. Children and policy changes | ٦. الأطفال وتغييرات السياسة
+      <h2>5. Your choices and rights</h2>
+      <p>You can choose whether to create an account, provide optional career inputs, use connected features, or use offline assessment functionality where available. You can sign out and manage device-stored data using app/device controls. Depending on your location, you may have rights to access, correct, export, restrict, or delete personal information. Contact us to submit a request or raise a privacy concern.</p>
 
-VitaeWrx is a career-oriented service and is not designed for children under 13. If you believe a child has provided personal information, contact us. We may update this policy as the app or services change; the revised date will appear above. Material changes should be reviewed before continued use.
+      <h2>6. Children and policy changes</h2>
+      <p>VitaeWrx is a career-oriented service and is not designed for children under 13. If you believe a child has provided personal information, contact us. We may update this policy as the app or services change; the revised date will appear above. Material changes should be reviewed before continued use.</p>
 
-VitaeWrx خدمة مهنية وليست مصممة للأطفال دون 13 عامًا. إذا كنت تعتقد أن طفلًا قدم معلومات شخصية، فتواصل معنا. قد نحدّث هذه السياسة عند تغيير التطبيق أو الخدمات، وسيظهر تاريخ المراجعة أعلى الصفحة. ينبغي مراجعة التغييرات الجوهرية قبل مواصلة الاستخدام.
+      <h2>7. Contact</h2>
+      <p>Privacy questions and requests: <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>.</p>
+      <p>This document is a project-level privacy notice and not legal advice. The operator should verify and tailor it to the deployed app, actual vendors/data flows, and applicable law before publication to users.</p>
+    </article>
 
-## 7. Contact | ٧. التواصل
+    <article id="ar-content" class="language-content" lang="ar" dir="rtl" hidden>
+      <h1>سياسة الخصوصية</h1>
+      <p class="updated">آخر تحديث: 30 ديسمبر 2026</p>
 
-Privacy questions and requests: [wrxsoft@gmail.com](mailto:wrxsoft@gmail.com).
+      <p>توضح هذه السياسة أنواع المعلومات التي قد يعالجها VitaeWrx بحسب الميزات المفعّلة والخدمات التي جرى إعدادها. وقد تختلف معالجة البيانات الفعلية باختلاف النشر وحالة الحساب والمنطقة والميزة. يُرجى مراجعة إعداد التطبيق الحالي قبل اعتبار هذه الوثيقة وصفًا كاملًا لنشر محدد.</p>
 
-استفسارات وطلبات الخصوصية: [wrxsoft@gmail.com](mailto:wrxsoft@gmail.com).
+      <h2>١. المعلومات التي قد نعالجها</h2>
+      <ul>
+        <li><strong>معلومات الحساب والملف الشخصي:</strong> البريد الإلكتروني والاسم واللغة المفضلة والبلد/المنطقة ومعرّفات الحساب وصورة الملف الشخصي أو بياناتها من مزود تسجيل الدخول عند توفرها.</li>
+        <li><strong>المواد والمدخلات المهنية:</strong> محتوى السيرة الذاتية أو ملفاتها المختارة وأسماؤها والأدوار المستهدفة وتسميات أو روابط LinkedIn التي تقدمها أنت والمعلومات التي تدخلها في التقييمات والأدوات المهنية. يشير نموذج بيانات التطبيق إلى مراجع LinkedIn التي يقدمها المستخدم، ولا يصف جمعًا آليًا من LinkedIn.</li>
+        <li><strong>بيانات التقييم والتقارير:</strong> إجابات التقييمات ودرجاتها ونتائج ملفات الشخصية المهنية/السلوكية ومؤشرات الملاءمة وATS وملاحظات فجوات المهارات والتقارير. صُممت بعض وظائف التقييم للعمل دون اتصال؛ وعند استخدام مزامنة الحساب أو الخدمات المتصلة، قد تُرسل المعلومات ذات الصلة وتُخزن عن بُعد.</li>
+        <li><strong>مدخلات ميزات الذكاء الاصطناعي:</strong> الأسئلة والسياق المهني ذي الصلة الذي ترسله إلى «اسأل Vitae» أو ميزة أخرى مدعومة بالذكاء الاصطناعي، إضافةً إلى الردود ومعلومات استخدام الخدمة/الحصص. لا ترسل معلومات حساسة إلا عند الضرورة.</li>
+        <li><strong>سجلات الدفع والدعم:</strong> الخطة/الفئة ومزود الدفع ومراجع المعاملات وتفاصيل مراجعة الدفع/التفعيل. تتم المدفوعات عبر قنوات خارجية مُعدة، وقد يحتفظ التطبيق ببيانات وصفية عن المعاملة.</li>
+        <li><strong>البيانات التقنية وبيانات الخدمة:</strong> طلبات الجهاز/الشبكة وبيانات التشخيص وحالة الخدمة وأحداث الأمان أو حدود الاستخدام اللازمة لتشغيل التطبيق. لا تفترض هذه السياسة أن كل نشر يجمع بيانات تحليلات أو معرّفات إعلانية.</li>
+      </ul>
 
-This document is a project-level privacy notice and not legal advice. The operator should verify and tailor it to the deployed app, actual vendors/data flows, and applicable law before publication to users.
+      <h2>٢. كيفية استخدام المعلومات</h2>
+      <p>قد نستخدم المعلومات لتوفير تسجيل الدخول وميزات الحساب؛ وإجراء التقييمات المهنية وإنشاء التقارير؛ ومقارنة الأدوار والمهارات بخدمات المعايير المُعدة؛ والاستجابة لطلبات ميزات الذكاء الاصطناعي؛ ومزامنة السجل المحفوظ أو عرضه؛ وتطبيق حدود الخطط ومعالجة سجلات الاشتراك؛ وحماية الخدمة واستكشاف الأعطال وتحسينها؛ والوفاء بالالتزامات القانونية.</p>
 
-هذه الوثيقة إشعار خصوصية عام للمشروع وليست استشارة قانونية. ينبغي لمشغّل التطبيق التحقق منها ومواءمتها مع التطبيق المنشور والجهات/تدفقات البيانات الفعلية والقانون المعمول به قبل نشرها للمستخدمين.
+      <h2>٣. الخدمات ومشاركة البيانات</h2>
+      <p>بحسب الإعداد والميزة المستخدمة، قد تعالج المعلومات الجهات التالية:</p>
+      <ul>
+        <li><strong>Supabase</strong> للمصادقة والملف الشخصي وقاعدة البيانات ووظائف الخلفية.</li>
+        <li><strong>Cloudflare Worker</strong> وخدمة الذكاء الاصطناعي المُعدة للتقييم المهني أو الميزات المدعومة بالذكاء الاصطناعي.</li>
+        <li><strong>خدمات O*NET وESCO</strong> عند طلب بيانات المهن المرجعية.</li>
+        <li><strong>Google أو LinkedIn</strong> إذا اخترت مزود تسجيل دخول اجتماعيًا مدعومًا.</li>
+        <li><strong>Buy Me a Coffee، وInstaPay في مصر عند تفعيله</strong> للدفع أو التحقق من المعاملات.</li>
+      </ul>
+      <p>تعالج هذه الجهات البيانات وفق شروطها وسياسات الخصوصية الخاصة بها. وقد نكشف المعلومات عند وجود متطلب قانوني أو لحماية المستخدمين أو الخدمة أو حقوقنا. لا نصف التطبيق بأنه يبيع البيانات الشخصية، ولا نتحكم في ممارسات الجهات الخارجية المستقلة.</p>
+
+      <h2>٤. التخزين والأمان والاحتفاظ</h2>
+      <p>قد تُخزن بعض التفضيلات أو بيانات التقييم أو معلومات الجلسة أو أرشيفات المحادثة محليًا على جهازك. وقد تُخزن الملفات الشخصية والتقييمات والتقارير والسجلات المرتبطة بالحساب في مشروع Supabase المُعد. تتضمن ضوابط الأمان المصادقة وسياسات الوصول على مستوى الصفوف في مخطط المستودع، لكن لا توجد وسيلة تخزين أو نقل آمنة بالكامل. لا تشارك بيانات الدخول ولا ترفع معلومات غير مخول لك تقديمها.</p>
+      <p>تعتمد مدة الاحتفاظ على الميزة والنشر. قد تبقى البيانات ما دام الحساب أو السجل نشطًا، أو حتى حذفها، أو للمدة اللازمة للأمان ومطابقة المدفوعات والامتثال القانوني والنسخ الاحتياطية. لا يحدد المستودع مدة احتفاظ موحدة. لطلب حذف الحساب/البيانات أو الاستفسار عن مدة الاحتفاظ، تواصل معنا؛ وسنتعامل مع الطلب وفق القانون والمتطلبات التشغيلية/القانونية. حذف التطبيق لا يعني بالضرورة حذف السجلات من الخوادم.</p>
+
+      <h2>٥. خياراتك وحقوقك</h2>
+      <p>يمكنك اختيار إنشاء حساب أو تقديم مدخلات مهنية اختيارية أو استخدام الميزات المتصلة أو استخدام التقييمات دون اتصال عند توفرها. يمكنك تسجيل الخروج وإدارة البيانات المخزنة على الجهاز باستخدام إعدادات التطبيق/الجهاز. وبحسب موقعك، قد يكون لك حق الوصول إلى المعلومات الشخصية أو تصحيحها أو تصديرها أو تقييدها أو حذفها. تواصل معنا لتقديم طلب أو طرح استفسار متعلق بالخصوصية.</p>
+
+      <h2>٦. الأطفال وتغييرات السياسة</h2>
+      <p>VitaeWrx خدمة مهنية وليست مصممة للأطفال دون 13 عامًا. إذا كنت تعتقد أن طفلًا قدم معلومات شخصية، فتواصل معنا. قد نحدّث هذه السياسة عند تغيير التطبيق أو الخدمات، وسيظهر تاريخ المراجعة أعلى الصفحة. ينبغي مراجعة التغييرات الجوهرية قبل مواصلة الاستخدام.</p>
+
+      <h2>٧. التواصل</h2>
+      <p>استفسارات وطلبات الخصوصية: <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>.</p>
+      <p>هذه الوثيقة إشعار خصوصية عام للمشروع وليست استشارة قانونية. ينبغي لمشغّل التطبيق التحقق منها ومواءمتها مع التطبيق المنشور والجهات/تدفقات البيانات الفعلية والقانون المعمول به قبل نشرها للمستخدمين.</p>
+    </article>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.language-switcher button');
+    const contents = {
+      en: document.getElementById('en-content'),
+      ar: document.getElementById('ar-content')
+    };
+
+    function setLanguage(language) {
+      const isArabic = language === 'ar';
+
+      Object.entries(contents).forEach(([key, element]) => {
+        element.hidden = key !== language;
+      });
+
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+      document.title = isArabic ? 'سياسة الخصوصية | VitaeWrx' : 'VitaeWrx Privacy Policy';
+      localStorage.setItem('vitaewrx-policy-language', language);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+
+    const savedLanguage = localStorage.getItem('vitaewrx-policy-language');
+    setLanguage(savedLanguage === 'ar' ? 'ar' : 'en');
+  </script>
+</body>
+</html>
