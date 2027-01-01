@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaeWrx — Account &amp; Data Deletion | حذف الحساب والبيانات</title>
+  <meta name="description" content="Official account and personal data deletion instructions and request page for the VitaeWrx Android app." />
+  <style>
+    :root {
+      --navy: #0F2342;
+      --teal: #0E7C7B;
+      --teal-soft: #E6F4F3;
+      --gold: #C89B3C;
+      --gold-soft: #FBF6EA;
+      --crimson: #B42318;
+      --crimson-soft: #FEF3F2;
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #5B6B82;
+      --border: #D9E2EC;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #15355D 65%, var(--teal) 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 36px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+    }
+    header p {
+      margin: 0;
+      color: rgba(255,255,255,0.88);
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+    main {
+      padding: 0 16px 48px;
+      margin-top: -18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 35, 66, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+    .card h3 {
+      margin: 14px 0 6px;
+      color: var(--teal);
+      font-size: 1rem;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .meta-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .meta-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .notice {
+      background: var(--gold-soft);
+      border: 1px solid #EBD49C;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+    .danger-note {
+      background: var(--crimson-soft);
+      border: 1px solid #FECDCA;
+      color: var(--crimson);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+    ol, ul {
+      margin: 8px 0;
+      padding-inline-start: 22px;
+    }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: start;
+      vertical-align: top;
+    }
+    th {
+      background: var(--teal-soft);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .badge-del {
+      display: inline-block;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-ret {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8A6112;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+    input[type="email"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .checkbox-row input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: var(--teal-soft);
+      color: var(--navy);
+      border: 1px solid #B6DFDC;
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teal);
+      min-height: 1.2em;
+    }
+    .preview-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 16px 16px 32px;
+    }
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .lang-ar { display: none; }
+    html[lang="ar"] .lang-en { display: none; }
+    html[lang="ar"] .lang-ar { display: block; }
+    html[lang="ar"] span.lang-ar, html[lang="ar"] strong.lang-ar { display: inline; }
+    html[lang="en"] span.lang-en, html[lang="en"] strong.lang-en { display: inline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand"><span class="brand-dot"></span> VitaeWrx</div>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
+          <button type="button" id="btn-ar" onclick="setLang('ar')">العربية</button>
+        </div>
+      </div>
+      <h1 class="lang-en">Account &amp; Personal Data Deletion</h1>
+      <h1 class="lang-ar">حذف الحساب والبيانات الشخصية</h1>
+      <p class="lang-en">Request permanent deletion of your VitaeWrx account and associated personal data—either directly inside the Android app or using the email request process below without reinstalling the app.</p>
+      <p class="lang-ar">يمكنك طلب الحذف النهائي لحسابك في VitaeWrx والبيانات المرتبطة به إما مباشرةً من داخل تطبيق أندرويد أو عبر نموذج طلب البريد الإلكتروني أدناه دون الحاجة لإعادة تثبيت التطبيق.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- App Metadata Card -->
+    <section class="card">
+      <div class="meta-row">
+        <div class="meta-item">
+          <strong class="lang-en">Application</strong>
+          <strong class="lang-ar">التطبيق</strong>
+          VitaeWrx (Android)
+        </div>
+        <div class="meta-item">
+          <strong class="lang-en">Developer / Operator</strong>
+          <strong class="lang-ar">المطوّر / المشغّل</strong>
+          WorxSolutions / VitaeWrx
+        </div>
+        <div class="meta-item">
+          <strong class="lang-en">Support Email</strong>
+          <strong class="lang-ar">بريد الدعم والطلبات</strong>
+          <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>
+        </div>
+        <div class="meta-item">
+          <strong class="lang-en">Last Updated</strong>
+          <strong class="lang-ar">آخر تحديث</strong>
+          December 31, 2026
+        </div>
+      </div>
+    </section>
+
+    <!-- Option 1: In-App Deletion -->
+    <section class="card">
+      <h2 class="lang-en">Option 1: Delete Your Account Directly Inside VitaeWrx (Fastest)</h2>
+      <h2 class="lang-ar">الخيار الأول: حذف الحساب مباشرةً من داخل تطبيق VitaeWrx (الأسرع)</h2>
+      <div class="lang-en">
+        <ol>
+          <li>Open the <strong>VitaeWrx</strong> app and sign in to the account you want to delete.</li>
+          <li>Navigate to the <strong>Profile</strong> tab.</li>
+          <li>Tap <strong>Delete Account</strong>.</li>
+          <li>Choose one of the two supported modes:
+            <ul>
+              <li><strong>Scheduled deletion (recommended if you have an active plan):</strong> queues a copy of your data for your registered email and schedules permanent deletion at the end of the current monthly billing cycle. You can cancel/withdraw the request anytime before the cutoff date inside the Profile tab.</li>
+              <li><strong>Immediate permanent deletion:</strong> acknowledge the no-refund notice and confirm permanent deletion. Your server account and linked records are removed immediately.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="lang-ar">
+        <ol>
+          <li>افتح تطبيق <strong>VitaeWrx</strong> وسجّل الدخول إلى الحساب الذي تريد حذفه.</li>
+          <li>انتقل إلى تبويب <strong>الملف الشخصي (Profile)</strong>.</li>
+          <li>اضغط على <strong>حذف الحساب (Delete Account)</strong>.</li>
+          <li>اختر أحد الوضعين المتاحين:
+            <ul>
+              <li><strong>الحذف المجدول (مُوصى به إذا كان لديك اشتراك نشط):</strong> يُدرج نسخة من بياناتك لإرسالها إلى بريدك المسجّل ويجدول الحذف النهائي في نهاية دورة الفوترة الشهرية الحالية، مع إمكانية التراجع وإلغاء الطلب في أي وقت قبل تاريخ التنفيذ من تبويب الملف الشخصي.</li>
+              <li><strong>الحذف النهائي الفوري:</strong> وافق على إشعار عدم الاسترداد المالي وأكّد الحذف النهائي ليُحذف حسابك وسجلاتك المرتبطة على الخادم فورًا.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="notice">
+        <span class="lang-en"><strong>Important:</strong> Simply uninstalling the app from your device does <em>not</em> automatically delete your cloud account or server-side records.</span>
+        <span class="lang-ar"><strong>مهم:</strong> إزالة التطبيق من هاتفك فقط لا تؤدي تلقائيًا إلى حذف حسابك السحابي أو سجلاتك المخزّنة على الخادم.</span>
+      </div>
+    </section>
+
+    <!-- Option 2: Web Request Without Reinstalling -->
+    <section class="card">
+      <h2 class="lang-en">Option 2: Request Account Deletion Without the App</h2>
+      <h2 class="lang-ar">الخيار الثاني: طلب حذف الحساب عبر الويب دون الحاجة للتطبيق</h2>
+      <p class="lang-en">If you uninstalled VitaeWrx or cannot access the app, prepare a deletion request below and send it from your <strong>registered email address</strong> to <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>. We verify ownership and process email requests within <strong>7 business days</strong>.</p>
+      <p class="lang-ar">إذا كنت قد أزلت تطبيق VitaeWrx أو لا تستطيع الوصول إليه، يمكنك تجهيز طلب الحذف أدناه وإرساله من <strong>بريدك الإلكتروني المسجّل في التطبيق</strong> إلى <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>. نقوم بالتحقق من الملكية وتنفيذ الطلب خلال <strong>7 أيام عمل</strong>.</p>
+
+      <form class="form-grid" id="deletionForm" onsubmit="return openMailRequest(event)">
+        <div>
+          <label for="userEmail">
+            <span class="lang-en">Registered Account Email *</span>
+            <span class="lang-ar">البريد الإلكتروني المسجّل للحساب *</span>
+          </label>
+          <input type="email" id="userEmail" required placeholder="name@example.com" autocomplete="email" />
+        </div>
+        <div>
+          <label for="deletionMode">
+            <span class="lang-en">Deletion Mode</span>
+            <span class="lang-ar">نوع الحذف</span>
+          </label>
+          <select id="deletionMode">
+            <option value="immediate">Immediate permanent deletion / حذف نهائي فوري</option>
+            <option value="scheduled">Scheduled deletion (end of current billing cycle) / حذف مجدول نهاية الدورة الشهرية</option>
+            <option value="data_only">Delete personal/CV data only (keep login account) / حذف بيانات السير والتقييمات فقط مع إبقاء الحساب</option>
+          </select>
+        </div>
+        <div>
+          <label for="exportCopy">
+            <span class="lang-en">Optional Note / Data Export Request</span>
+            <span class="lang-ar">ملاحظة اختيارية / طلب نسخة من البيانات</span>
+          </label>
+          <textarea id="exportCopy" placeholder="Optional: state if you want a copy of your data before deletion. / اختياري: اذكر إن كنت ترغب بنسخة من بياناتك قبل الحذف."></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="confirmAck" required />
+          <span>
+            <span class="lang-en">I understand that permanent account deletion is irreversible once executed and that active subscription fees are non-refundable unless required by applicable law.</span>
+            <span class="lang-ar">أُدرك أن الحذف النهائي للحساب لا يمكن التراجع عنه بعد التنفيذ، وأن رسوم الاشتراك النشط غير قابلة للاسترداد ما لم يفرض القانون خلاف ذلك.</span>
+          </span>
+        </label>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">
+            <span class="lang-en">Open Pre-Filled Email Request</span>
+            <span class="lang-ar">فتح رسالة طلب الحذف الجاهزة</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="copyRequestText()">
+            <span class="lang-en">Copy Request Text</span>
+            <span class="lang-ar">نسخ نص الطلب</span>
+          </button>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <pre class="preview-box" id="previewBox"></pre>
+      </form>
+    </section>
+
+    <!-- Data Deleted vs Retained -->
+    <section class="card">
+      <h2 class="lang-en">What Data Is Deleted vs. Retained</h2>
+      <h2 class="lang-ar">البيانات التي تُحذف مقابل البيانات التي قد تُحفظ</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <span class="lang-en">Data Category</span>
+              <span class="lang-ar">فئة البيانات</span>
+            </th>
+            <th>
+              <span class="lang-en">Action</span>
+              <span class="lang-ar">الإجراء</span>
+            </th>
+            <th>
+              <span class="lang-en">Retention Period &amp; Details</span>
+              <span class="lang-ar">مدة الاحتفاظ والتفاصيل</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="lang-en">Account login &amp; profile (email, name, language, region, LinkedIn handle)</span>
+              <span class="lang-ar">بيانات تسجيل الدخول والملف الشخصي (البريد، الاسم، اللغة، المنطقة، رابط LinkedIn)</span>
+            </td>
+            <td>
+              <span class="badge-del lang-en">Deleted</span>
+              <span class="badge-del lang-ar">يُحذف نهائيًا</span>
+            </td>
+            <td>
+              <span class="lang-en">Removed permanently from Supabase Auth (<code>auth.users</code>) and <code>profiles</code> immediately (in-app) or within 7 business days (email request).</span>
+              <span class="lang-ar">تُحذف نهائيًا من <code>auth.users</code> و<code>profiles</code> فورًا (من التطبيق) أو خلال 7 أيام عمل (عبر البريد).</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Uploaded CV records, evaluations &amp; 0–10 element scores</span>
+              <span class="lang-ar">سجلات السيرة الذاتية والتقييمات ودرجات العناصر</span>
+            </td>
+            <td>
+              <span class="badge-del lang-en">Deleted</span>
+              <span class="badge-del lang-ar">يُحذف نهائيًا</span>
+            </td>
+            <td>
+              <span class="lang-en">All rows owned by your account in <code>user_cv_records</code>, <code>evaluations</code>, and <code>evaluation_elements</code> are permanently removed.</span>
+              <span class="lang-ar">تُحذف جميع السجلات التابعة لحسابك في <code>user_cv_records</code> و<code>evaluations</code> و<code>evaluation_elements</code>.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Career DNA / MBTI &amp; DISC assessment attempts</span>
+              <span class="lang-ar">محاولات تقييم Career DNA / MBTI وDISC</span>
+            </td>
+            <td>
+              <span class="badge-del lang-en">Deleted</span>
+              <span class="badge-del lang-ar">يُحذف نهائيًا</span>
+            </td>
+            <td>
+              <span class="lang-en">Removed permanently from <code>questionnaire_attempts</code> and <code>disc_attempts</code>.</span>
+              <span class="lang-ar">تُحذف نهائيًا من <code>questionnaire_attempts</code> و<code>disc_attempts</code>.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Notifications, Ask Vitae usage logs, subscription rows &amp; deletion request records</span>
+              <span class="lang-ar">الإشعارات وسجلات استخدام «اسأل Vitae» وسجلات الاشتراك وطلبات الحذف</span>
+            </td>
+            <td>
+              <span class="badge-del lang-en">Deleted</span>
+              <span class="badge-del lang-ar">يُحذف نهائيًا</span>
+            </td>
+            <td>
+              <span class="lang-en">Removed from <code>user_notifications</code>, <code>ask_vitae_usage</code>, <code>subs</code>, and <code>account_deletion_requests</code>.</span>
+              <span class="lang-ar">تُحذف من <code>user_notifications</code> و<code>ask_vitae_usage</code> و<code>subs</code> و<code>account_deletion_requests</code>.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">On-device cached data (preferences, cached reports, local CV fingerprint, guest JSON files)</span>
+              <span class="lang-ar">البيانات المخزنة محليًا على الجهاز (الإعدادات، التقارير المؤقتة، بصمة السيرة، ملفات الضيف)</span>
+            </td>
+            <td>
+              <span class="badge-del lang-en">Cleared on device</span>
+              <span class="badge-del lang-ar">تُمسح من الجهاز</span>
+            </td>
+            <td>
+              <span class="lang-en">Cleared when you sign out, clear app storage in Android Settings, or uninstall VitaeWrx.</span>
+              <span class="lang-ar">تُمسح عند تسجيل الخروج أو مسح بيانات التطبيق من إعدادات أندرويد أو إلغاء تثبيت VitaeWrx.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">Scheduled deletion grace period</span>
+              <span class="lang-ar">فترة الانتظار عند اختيار الحذف المجدول</span>
+            </td>
+            <td>
+              <span class="badge-ret lang-en">Retained until cutoff</span>
+              <span class="badge-ret lang-ar">تبقى حتى تاريخ التنفيذ</span>
+            </td>
+            <td>
+              <span class="lang-en">If you choose <em>Scheduled Deletion</em>, data remains active until the end of the current monthly billing cycle so you can continue using the plan or cancel your request.</span>
+              <span class="lang-ar">عند اختيار <em>الحذف المجدول</em>، تبقى بياناتك نشطة حتى نهاية دورة الفوترة الشهرية الحالية لتمكينك من مواصلة الاستخدام أو التراجع عن الطلب.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="lang-en">External payment processor records &amp; legal/security backups</span>
+              <span class="lang-ar">سجلات مزودي الدفع الخارجيين والنسخ الاحتياطية القانونية/الأمنية</span>
+            </td>
+            <td>
+              <span class="badge-ret lang-en">May be retained</span>
+              <span class="badge-ret lang-ar">قد يُحتفظ بها</span>
+            </td>
+            <td>
+              <span class="lang-en">Independent third-party payment platforms (e.g., Buy Me a Coffee, InstaPay) may retain transaction receipts under their own legal and tax obligations. Unlinked database references (e.g., admin-reviewed links) are dissociated from your user ID. Encrypted infrastructure backups expire automatically per provider policy.</span>
+              <span class="lang-ar">قد تحتفظ منصات الدفع الخارجية المستقلة (مثل Buy Me a Coffee أو InstaPay) بإيصالات المعاملات وفق التزاماتها القانونية والضريبية. تُفصل أي مراجع غير مرتبطة بهوية المستخدم، وتنتهي النسخ الاحتياطية المشفّرة تلقائيًا وفق سياسة مزود الاستضافة.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="danger-note">
+        <span class="lang-en"><strong>Note on third-party sign-in (Google / LinkedIn):</strong> Deleting your VitaeWrx account deletes your data from VitaeWrx servers, but does not delete your Google or LinkedIn account. You can also revoke VitaeWrx access in your Google or LinkedIn security settings.</span>
+        <span class="lang-ar"><strong>ملاحظة حول تسجيل الدخول الاجتماعي (Google / LinkedIn):</strong> حذف حسابك في VitaeWrx يزيل بياناتك من خوادم VitaeWrx فقط ولا يحذف حساب Google أو LinkedIn الخاص بك. يمكنك أيضًا إلغاء صلاحية الوصول من إعدادات الأمان في حسابك لدى Google أو LinkedIn.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a>
+        &nbsp;•&nbsp;
+        <a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a>
+        &nbsp;•&nbsp;
+        <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>
+      </p>
+      <p>&copy; 2026 VitaeWrx — WorxSolutions</p>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btn-ar').classList.toggle('active', currentLang === 'ar');
+      document.getElementById('statusMsg').textContent = '';
+    }
+
+    function buildRequestPayload() {
+      const email = document.getElementById('userEmail').value.trim();
+      const mode = document.getElementById('deletionMode').value;
+      const note = document.getElementById('exportCopy').value.trim();
+      const modeLabels = {
+        immediate: 'Immediate permanent account deletion',
+        scheduled: 'Scheduled deletion at end of current billing cycle',
+        data_only: 'Delete CV/assessment data only (keep account)'
+      };
+      const subject = 'VitaeWrx Account Deletion Request — ' + (email || 'User');
+      const bodyLines = [
+        'Hello VitaeWrx Support,',
+        '',
+        'Please process the following account/data deletion request:',
+        '- App: VitaeWrx (Android)',
+        '- Registered account email: ' + (email || '[enter email]'),
+        '- Requested action: ' + (modeLabels[mode] || mode),
+        '- Acknowledge no-refund policy for irreversible deletion: Yes',
+        '- Additional note / data export request: ' + (note || 'None'),
+        '',
+        'Thank you.'
+      ];
+      return { subject, body: bodyLines.join('\n') };
+    }
+
+    function showPreview(subject, body) {
+      const preview = document.getElementById('previewBox');
+      preview.textContent = 'To: wrxsoft@gmail.com\nSubject: ' + subject + '\n\n' + body;
+      preview.style.display = 'block';
+    }
+
+    function openMailRequest(event) {
+      event.preventDefault();
+      const status = document.getElementById('statusMsg');
+      const { subject, body } = buildRequestPayload();
+      showPreview(subject, body);
+      const mailtoUrl = 'mailto:wrxsoft@gmail.com?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      window.location.href = mailtoUrl;
+      status.textContent = currentLang === 'ar'
+        ? 'تم فتح تطبيق البريد الإلكتروني برسالة جاهزة. إذا لم يفتح تلقائيًا، انسخ النص أدناه وأرسله إلى wrxsoft@gmail.com.'
+        : 'Your email client was launched with a pre-filled request. If it did not open, copy the text below and send it to wrxsoft@gmail.com.';
+      return false;
+    }
+
+    function copyRequestText() {
+      const status = document.getElementById('statusMsg');
+      const emailInput = document.getElementById('userEmail');
+      if (!emailInput.value.trim()) {
+        emailInput.focus();
+        status.textContent = currentLang === 'ar'
+          ? 'يرجى إدخال بريدك الإلكتروني المسجّل أولًا.'
+          : 'Please enter your registered account email first.';
+        return;
+      }
+      const { subject, body } = buildRequestPayload();
+      const fullText = 'To: wrxsoft@gmail.com\nSubject: ' + subject + '\n\n' + body;
+      showPreview(subject, body);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(function () {
+          status.textContent = currentLang === 'ar'
+            ? 'تم نسخ نص الطلب. أرسله من بريدك المسجّل إلى wrxsoft@gmail.com.'
+            : 'Request text copied. Send it from your registered email to wrxsoft@gmail.com.';
+        }).catch(function () {
+          status.textContent = currentLang === 'ar'
+            ? 'انسخ النص الظاهر أدناه يدويًا وأرسله إلى wrxsoft@gmail.com.'
+            : 'Copy the text displayed below and send it to wrxsoft@gmail.com.';
+        });
+      } else {
+        status.textContent = currentLang === 'ar'
+          ? 'انسخ النص الظاهر أدناه يدويًا وأرسله إلى wrxsoft@gmail.com.'
+          : 'Copy the text displayed below and send it to wrxsoft@gmail.com.';
+      }
+    }
+  </script>
+</body>
+</html>
