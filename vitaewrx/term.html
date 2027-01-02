@@ -1,67 +1,233 @@
-# Terms of Service | شروط الخدمة
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terms of Service for VitaeWrx.">
+  <title>VitaeWrx Terms of Service</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #dbe3ec;
+      --primary: #2563eb;
+    }
 
-**Last updated: December 30, 2026 | آخر تحديث: 30 ديسمبر 2026**
+    * { box-sizing: border-box; }
 
-These terms apply to your use of VitaeWrx, including its Android app and available career tools. By using the service, you agree to these terms. If you do not agree, do not use the service. Additional terms from third-party providers may apply to their services.
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+    }
 
-تسري هذه الشروط على استخدامك لـ VitaeWrx، بما في ذلك تطبيق أندرويد وأدواته المهنية المتاحة. باستخدام الخدمة، فإنك توافق على هذه الشروط. إذا لم توافق، فلا تستخدم الخدمة. وقد تسري شروط إضافية من مزودي الخدمات الخارجية على خدماتهم.
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px max(20px, calc((100% - 980px) / 2));
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
 
-## 1. Eligibility and accounts | ١. الأهلية والحسابات
+    .brand-logo {
+      display: block;
+      width: auto;
+      height: 48px;
+      max-width: 200px;
+      object-fit: contain;
+    }
 
-You must be able to enter a binding agreement under the law that applies to you. Provide accurate account information, protect your credentials, and promptly notify us if you suspect unauthorized access. You are responsible for activity under your account, subject to applicable law. Do not use another person's account without permission.
+    .language-switcher { display: flex; gap: 8px; }
 
-يجب أن تكون قادرًا على إبرام اتفاق ملزم وفق القانون المنطبق عليك. قدم معلومات حساب دقيقة، واحمِ بيانات الدخول، وأبلغنا فورًا إذا اشتبهت في وصول غير مصرح به. أنت مسؤول عن النشاط على حسابك وفق القانون المعمول به. لا تستخدم حساب شخص آخر دون إذن.
+    .language-switcher button {
+      min-width: 84px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-## 2. Service and career information | ٢. الخدمة والمعلومات المهنية
+    .language-switcher button[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
 
-VitaeWrx may provide assessments, CV and role comparisons, ATS-related indicators, occupational benchmarks, reports, and AI-assisted responses. The service and its features may change, be unavailable, or vary by region, plan, account, or configuration.
+    .language-switcher button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
 
-قد يقدم VitaeWrx تقييمات ومقارنات للسيرة والأدوار ومؤشرات متعلقة بـATS ومعايير مهنية وتقارير وردودًا بمساعدة الذكاء الاصطناعي. قد تتغير الخدمة وميزاتها أو تتوقف، وقد يختلف توفرها بحسب المنطقة أو الخطة أو الحساب أو الإعداد.
+    main {
+      width: min(980px, calc(100% - 40px));
+      margin: 24px auto 48px;
+    }
 
-The service is for informational and career-development purposes only. It is not a professional, clinical, legal, financial, immigration, or hiring service, and does not replace advice from a qualified professional. Assessment scores, benchmarks, and AI responses may be incomplete, subjective, outdated, or inaccurate. You are responsible for reviewing outputs and decisions. No result or employment outcome is guaranteed; employers and other third parties make their own decisions.
+    .language-content {
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
 
-الخدمة لأغراض المعلومات والتطوير المهني فقط. وهي ليست خدمة مهنية أو سريرية أو قانونية أو مالية أو هجرة أو توظيف، ولا تحل محل استشارة مختص مؤهل. قد تكون درجات التقييم والمعايير وردود الذكاء الاصطناعي غير مكتملة أو ذاتية أو قديمة أو غير دقيقة. أنت مسؤول عن مراجعة النتائج والقرارات. لا نضمن نتيجة أو الحصول على وظيفة؛ ويتخذ أصحاب العمل والجهات الخارجية قراراتهم بأنفسهم.
+    .language-content[hidden] { display: none; }
 
-## 3. Your content and acceptable use | ٣. محتواك والاستخدام المقبول
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .updated { margin: 0 0 28px; color: var(--muted); font-size: 0.95rem; }
+    h2 { margin-top: 32px; padding-bottom: 8px; border-bottom: 1px solid var(--border); line-height: 1.35; }
+    a { color: var(--primary); }
 
-You retain rights you have in information and materials you submit. You confirm that you have the right to provide them and grant VitaeWrx the limited permission needed to process, store, and display them to provide, secure, and operate the features you request, as described in the Privacy Policy. Do not upload unlawful content, another person's data without authority, or confidential material you are not permitted to share.
+    footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
 
-تحتفظ بحقوقك في المعلومات والمواد التي تقدمها. وتؤكد امتلاكك حق تقديمها، وتمنح VitaeWrx الإذن المحدود اللازم لمعالجتها وتخزينها وعرضها لتوفير الميزات التي تطلبها وتأمينها وتشغيلها، وفق سياسة الخصوصية. لا ترفع محتوى غير قانوني أو بيانات شخص آخر دون صلاحية أو مواد سرية غير مسموح لك بمشاركتها.
+    [dir="rtl"] { font-family: Tahoma, Arial, Helvetica, sans-serif; }
 
-You may not: misuse or disrupt the service; attempt unauthorized access; bypass account, quota, or payment controls; reverse engineer or abuse backend services; submit malicious code; use the app to violate others' rights or applicable law; or use automated scraping of the service without written authorization.
+    @media (max-width: 640px) {
+      header { padding-inline: 16px; }
+      main { width: calc(100% - 24px); margin-top: 12px; }
+      .language-content { padding: 20px 16px; }
+      .language-switcher button { min-width: 72px; padding-inline: 10px; }
+      .brand-logo { height: 42px; max-width: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" aria-label="VitaeWrx home">
+      <img class="brand-logo" src="vitaeWrx-logo.jpeg" alt="VitaeWrx">
+    </a>
+    <nav class="language-switcher" aria-label="Language selection">
+      <button type="button" data-language="en" aria-controls="en-content" aria-pressed="true">English</button>
+      <button type="button" data-language="ar" aria-controls="ar-content" aria-pressed="false" lang="ar">العربية</button>
+    </nav>
+  </header>
 
-يُحظر عليك: إساءة استخدام الخدمة أو تعطيلها؛ أو محاولة الوصول غير المصرح به؛ أو تجاوز ضوابط الحساب أو الحصص أو الدفع؛ أو إجراء هندسة عكسية أو إساءة استخدام خدمات الخلفية؛ أو إرسال شيفرة ضارة؛ أو استخدام التطبيق لانتهاك حقوق الآخرين أو القانون؛ أو جمع بيانات الخدمة آليًا دون إذن كتابي.
+  <main>
+    <article id="en-content" class="language-content" lang="en" dir="ltr">
+      <h1>Terms of Service</h1>
+      <p class="updated">Last updated: December 30, 2026</p>
 
-## 4. Plans and payments | ٤. الخطط والمدفوعات
+      <p>These terms apply to your use of VitaeWrx, including its Android app and available career tools. By using the service, you agree to these terms. If you do not agree, do not use the service. Additional terms from third-party providers may apply to their services.</p>
 
-Some features or usage may depend on a plan or quota. Current availability, limits, and prices are those shown in the app or by the applicable payment provider at the time of purchase. Payments may be processed through third parties; their terms, fees, verification steps, refund rules, and availability may apply. A payment activation may require a matching account/payment reference or provider confirmation. Do not send payment credentials to us by email.
+      <h2>1. Eligibility and accounts</h2>
+      <p>You must be able to enter a binding agreement under the law that applies to you. Provide accurate account information, protect your credentials, and promptly notify us if you suspect unauthorized access. You are responsible for activity under your account, subject to applicable law. Do not use another person's account without permission.</p>
 
-قد تعتمد بعض الميزات أو حدود الاستخدام على خطة أو حصة. تُحدد الإتاحة والحدود والأسعار الحالية بما يظهر في التطبيق أو لدى مزود الدفع المعني وقت الشراء. قد تعالج جهات خارجية المدفوعات، وقد تسري شروطها ورسومها وإجراءات التحقق وسياسات الاسترداد وتوفرها. قد يتطلب تفعيل الدفع تطابق الحساب/مرجع الدفع أو تأكيد المزود. لا ترسل بيانات الدفع السرية إلينا عبر البريد الإلكتروني.
+      <h2>2. Service and career information</h2>
+      <p>VitaeWrx may provide assessments, CV and role comparisons, ATS-related indicators, occupational benchmarks, reports, and AI-assisted responses. The service and its features may change, be unavailable, or vary by region, plan, account, or configuration.</p>
+      <p>The service is for informational and career-development purposes only. It is not a professional, clinical, legal, financial, immigration, or hiring service, and does not replace advice from a qualified professional. Assessment scores, benchmarks, and AI responses may be incomplete, subjective, outdated, or inaccurate. You are responsible for reviewing outputs and decisions. No result or employment outcome is guaranteed; employers and other third parties make their own decisions.</p>
 
-## 5. Third-party services and intellectual property | ٥. خدمات الجهات الخارجية والملكية الفكرية
+      <h2>3. Your content and acceptable use</h2>
+      <p>You retain rights you have in information and materials you submit. You confirm that you have the right to provide them and grant VitaeWrx the limited permission needed to process, store, and display them to provide, secure, and operate the features you request, as described in the Privacy Policy. Do not upload unlawful content, another person's data without authority, or confidential material you are not permitted to share.</p>
+      <p>You may not: misuse or disrupt the service; attempt unauthorized access; bypass account, quota, or payment controls; reverse engineer or abuse backend services; submit malicious code; use the app to violate others' rights or applicable law; or use automated scraping of the service without written authorization.</p>
 
-The app may rely on third-party services, data, and sign-in/payment providers. Their availability and terms are outside our control. VitaeWrx and its original app materials are protected by applicable intellectual-property laws. These terms grant you a limited, revocable, non-transferable right to use the service for personal or authorized organizational purposes; they do not transfer ownership. Do not remove notices or use materials beyond rights granted by law or the relevant license.
+      <h2>4. Plans and payments</h2>
+      <p>Some features or usage may depend on a plan or quota. Current availability, limits, and prices are those shown in the app or by the applicable payment provider at the time of purchase. Payments may be processed through third parties; their terms, fees, verification steps, refund rules, and availability may apply. A payment activation may require a matching account/payment reference or provider confirmation. Do not send payment credentials to us by email.</p>
 
-قد يعتمد التطبيق على خدمات وبيانات ومزودي تسجيل دخول/دفع من جهات خارجية. توفرهم وشروطهم خارج نطاق سيطرتنا. تخضع VitaeWrx ومواده الأصلية لقوانين الملكية الفكرية المعمول بها. تمنحك هذه الشروط حقًا محدودًا وقابلًا للإلغاء وغير قابل للتحويل لاستخدام الخدمة لأغراضك الشخصية أو المؤسسية المصرح بها؛ ولا تنقل إليك الملكية. لا تزل الإشعارات ولا تستخدم المواد خارج الحقوق التي يمنحها القانون أو الترخيص المعني.
+      <h2>5. Third-party services and intellectual property</h2>
+      <p>The app may rely on third-party services, data, and sign-in/payment providers. Their availability and terms are outside our control. VitaeWrx and its original app materials are protected by applicable intellectual-property laws. These terms grant you a limited, revocable, non-transferable right to use the service for personal or authorized organizational purposes; they do not transfer ownership. Do not remove notices or use materials beyond rights granted by law or the relevant license.</p>
 
-## 6. Suspension, termination, and changes | ٦. التعليق والإنهاء والتغييرات
+      <h2>6. Suspension, termination, and changes</h2>
+      <p>You may stop using the service at any time. We may suspend or restrict access where reasonably necessary for security, service integrity, suspected misuse, legal compliance, or a material breach of these terms. We may modify or discontinue features. We will make reasonable efforts to communicate material changes when appropriate. Updated terms apply from the date stated in the revision, subject to applicable law.</p>
 
-You may stop using the service at any time. We may suspend or restrict access where reasonably necessary for security, service integrity, suspected misuse, legal compliance, or a material breach of these terms. We may modify or discontinue features. We will make reasonable efforts to communicate material changes when appropriate. Updated terms apply from the date stated in the revision, subject to applicable law.
+      <h2>7. Disclaimers and liability</h2>
+      <p>To the extent permitted by law, the service is provided “as is” and “as available,” without warranties that it will be uninterrupted, error-free, or suitable for a particular purpose. Nothing in these terms excludes a warranty or liability that cannot legally be excluded. To the extent permitted by law, we are not liable for indirect, incidental, special, consequential, or punitive loss, or for decisions made based on service outputs. Any liability that cannot be excluded is limited as required by applicable law.</p>
 
-يمكنك التوقف عن استخدام الخدمة في أي وقت. وقد نعلّق الوصول أو نقيده عند الحاجة المعقولة للأمان أو سلامة الخدمة أو الاشتباه في إساءة الاستخدام أو الامتثال القانوني أو حدوث إخلال جوهري بهذه الشروط. قد نعدل الميزات أو نوقفها. وسنبذل جهودًا معقولة للإبلاغ عن التغييرات الجوهرية عند الاقتضاء. تسري الشروط المحدثة من تاريخ المراجعة المذكور، وفق القانون المعمول به.
+      <h2>8. Governing law and contact</h2>
+      <p>Applicable law and any mandatory consumer protections govern these terms. Nothing here removes rights you cannot waive under that law. For questions or support, contact <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>.</p>
 
-## 7. Disclaimers and liability | ٧. إخلاء المسؤولية وحدودها
+      <p>This template is not legal advice. Before publication or commercial use, the service operator should have qualified counsel review and tailor these terms to the operating entity, target markets, payment/refund policy, and actual service configuration.</p>
+    </article>
 
-To the extent permitted by law, the service is provided “as is” and “as available,” without warranties that it will be uninterrupted, error-free, or suitable for a particular purpose. Nothing in these terms excludes a warranty or liability that cannot legally be excluded. To the extent permitted by law, we are not liable for indirect, incidental, special, consequential, or punitive loss, or for decisions made based on service outputs. Any liability that cannot be excluded is limited as required by applicable law.
+    <article id="ar-content" class="language-content" lang="ar" dir="rtl" hidden>
+      <h1>شروط الخدمة</h1>
+      <p class="updated">آخر تحديث: 30 ديسمبر 2026</p>
 
-إلى الحد الذي يسمح به القانون، تقدم الخدمة «كما هي» و«حسب توفرها»، دون ضمان استمرارها دون انقطاع أو خلوها من الأخطاء أو ملاءمتها لغرض محدد. لا تستبعد هذه الشروط أي ضمان أو مسؤولية لا يجوز استبعادها قانونًا. وإلى الحد الذي يسمح به القانون، لا نتحمل المسؤولية عن الخسائر غير المباشرة أو العرضية أو الخاصة أو التبعية أو العقابية، أو عن القرارات المتخذة استنادًا إلى مخرجات الخدمة. وتظل أي مسؤولية لا يمكن استبعادها محدودة بالقدر الذي يقتضيه القانون.
+      <p>تسري هذه الشروط على استخدامك لـ VitaeWrx، بما في ذلك تطبيق أندرويد وأدواته المهنية المتاحة. باستخدام الخدمة، فإنك توافق على هذه الشروط. إذا لم توافق، فلا تستخدم الخدمة. وقد تسري شروط إضافية من مزودي الخدمات الخارجية على خدماتهم.</p>
 
-## 8. Governing law and contact | ٨. القانون والتواصل
+      <h2>١. الأهلية والحسابات</h2>
+      <p>يجب أن تكون قادرًا على إبرام اتفاق ملزم وفق القانون المنطبق عليك. قدم معلومات حساب دقيقة، واحمِ بيانات الدخول، وأبلغنا فورًا إذا اشتبهت في وصول غير مصرح به. أنت مسؤول عن النشاط على حسابك وفق القانون المعمول به. لا تستخدم حساب شخص آخر دون إذن.</p>
 
-Applicable law and any mandatory consumer protections govern these terms. Nothing here removes rights you cannot waive under that law. For questions or support, contact [wrxsoft@gmail.com](mailto:wrxsoft@gmail.com).
+      <h2>٢. الخدمة والمعلومات المهنية</h2>
+      <p>قد يقدم VitaeWrx تقييمات ومقارنات للسيرة والأدوار ومؤشرات متعلقة بـATS ومعايير مهنية وتقارير وردودًا بمساعدة الذكاء الاصطناعي. قد تتغير الخدمة وميزاتها أو تتوقف، وقد يختلف توفرها بحسب المنطقة أو الخطة أو الحساب أو الإعداد.</p>
+      <p>الخدمة لأغراض المعلومات والتطوير المهني فقط. وهي ليست خدمة مهنية أو سريرية أو قانونية أو مالية أو هجرة أو توظيف، ولا تحل محل استشارة مختص مؤهل. قد تكون درجات التقييم والمعايير وردود الذكاء الاصطناعي غير مكتملة أو ذاتية أو قديمة أو غير دقيقة. أنت مسؤول عن مراجعة النتائج والقرارات. لا نضمن نتيجة أو الحصول على وظيفة؛ ويتخذ أصحاب العمل والجهات الخارجية قراراتهم بأنفسهم.</p>
 
-تسري أحكام القانون المعمول به وأي حماية إلزامية للمستهلك على هذه الشروط. ولا ينتقص أي نص هنا من الحقوق التي لا يجوز التنازل عنها بموجب ذلك القانون. للاستفسارات أو الدعم، تواصل عبر [wrxsoft@gmail.com](mailto:wrxsoft@gmail.com).
+      <h2>٣. محتواك والاستخدام المقبول</h2>
+      <p>تحتفظ بحقوقك في المعلومات والمواد التي تقدمها. وتؤكد امتلاكك حق تقديمها، وتمنح VitaeWrx الإذن المحدود اللازم لمعالجتها وتخزينها وعرضها لتوفير الميزات التي تطلبها وتأمينها وتشغيلها، وفق سياسة الخصوصية. لا ترفع محتوى غير قانوني أو بيانات شخص آخر دون صلاحية أو مواد سرية غير مسموح لك بمشاركتها.</p>
+      <p>يُحظر عليك: إساءة استخدام الخدمة أو تعطيلها؛ أو محاولة الوصول غير المصرح به؛ أو تجاوز ضوابط الحساب أو الحصص أو الدفع؛ أو إجراء هندسة عكسية أو إساءة استخدام خدمات الخلفية؛ أو إرسال شيفرة ضارة؛ أو استخدام التطبيق لانتهاك حقوق الآخرين أو القانون؛ أو جمع بيانات الخدمة آليًا دون إذن كتابي.</p>
 
-This template is not legal advice. Before publication or commercial use, the service operator should have qualified counsel review and tailor these terms to the operating entity, target markets, payment/refund policy, and actual service configuration.
+      <h2>٤. الخطط والمدفوعات</h2>
+      <p>قد تعتمد بعض الميزات أو حدود الاستخدام على خطة أو حصة. تُحدد الإتاحة والحدود والأسعار الحالية بما يظهر في التطبيق أو لدى مزود الدفع المعني وقت الشراء. قد تعالج جهات خارجية المدفوعات، وقد تسري شروطها ورسومها وإجراءات التحقق وسياسات الاسترداد وتوفرها. قد يتطلب تفعيل الدفع تطابق الحساب/مرجع الدفع أو تأكيد المزود. لا ترسل بيانات الدفع السرية إلينا عبر البريد الإلكتروني.</p>
 
-هذا النموذج ليس استشارة قانونية. قبل النشر أو الاستخدام التجاري، ينبغي لمشغّل الخدمة أن يطلب مراجعة مختص قانوني وأن يوائم الشروط مع الجهة المشغّلة والأسواق المستهدفة وسياسة الدفع/الاسترداد والإعداد الفعلي للخدمة.
+      <h2>٥. خدمات الجهات الخارجية والملكية الفكرية</h2>
+      <p>قد يعتمد التطبيق على خدمات وبيانات ومزودي تسجيل دخول/دفع من جهات خارجية. توفرهم وشروطهم خارج نطاق سيطرتنا. تخضع VitaeWrx ومواده الأصلية لقوانين الملكية الفكرية المعمول بها. تمنحك هذه الشروط حقًا محدودًا وقابلًا للإلغاء وغير قابل للتحويل لاستخدام الخدمة لأغراضك الشخصية أو المؤسسية المصرح بها؛ ولا تنقل إليك الملكية. لا تزل الإشعارات ولا تستخدم المواد خارج الحقوق التي يمنحها القانون أو الترخيص المعني.</p>
+
+      <h2>٦. التعليق والإنهاء والتغييرات</h2>
+      <p>يمكنك التوقف عن استخدام الخدمة في أي وقت. وقد نعلّق الوصول أو نقيده عند الحاجة المعقولة للأمان أو سلامة الخدمة أو الاشتباه في إساءة الاستخدام أو الامتثال القانوني أو حدوث إخلال جوهري بهذه الشروط. قد نعدل الميزات أو نوقفها. وسنبذل جهودًا معقولة للإبلاغ عن التغييرات الجوهرية عند الاقتضاء. تسري الشروط المحدثة من تاريخ المراجعة المذكور، وفق القانون المعمول به.</p>
+
+      <h2>٧. إخلاء المسؤولية وحدودها</h2>
+      <p>إلى الحد الذي يسمح به القانون، تقدم الخدمة «كما هي» و«حسب توفرها»، دون ضمان استمرارها دون انقطاع أو خلوها من الأخطاء أو ملاءمتها لغرض محدد. لا تستبعد هذه الشروط أي ضمان أو مسؤولية لا يجوز استبعادها قانونًا. وإلى الحد الذي يسمح به القانون، لا نتحمل المسؤولية عن الخسائر غير المباشرة أو العرضية أو الخاصة أو التبعية أو العقابية، أو عن القرارات المتخذة استنادًا إلى مخرجات الخدمة. وتظل أي مسؤولية لا يمكن استبعادها محدودة بالقدر الذي يقتضيه القانون.</p>
+
+      <h2>٨. القانون والتواصل</h2>
+      <p>تسري أحكام القانون المعمول به وأي حماية إلزامية للمستهلك على هذه الشروط. ولا ينتقص أي نص هنا من الحقوق التي لا يجوز التنازل عنها بموجب ذلك القانون. للاستفسارات أو الدعم، تواصل عبر <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a>.</p>
+
+      <p>هذا النموذج ليس استشارة قانونية. قبل النشر أو الاستخدام التجاري، ينبغي لمشغّل الخدمة أن يطلب مراجعة مختص قانوني وأن يوائم الشروط مع الجهة المشغّلة والأسواق المستهدفة وسياسة الدفع/الاسترداد والإعداد الفعلي للخدمة.</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>WorxSolutions &copy; 2026</span>
+    &nbsp;-&nbsp;
+    <span>Contact: <a href="mailto:wrxsoft@gmail.com">wrxsoft@gmail.com</a></span>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.language-switcher button');
+    const contents = {
+      en: document.getElementById('en-content'),
+      ar: document.getElementById('ar-content')
+    };
+
+    function setLanguage(language) {
+      const isArabic = language === 'ar';
+
+      Object.entries(contents).forEach(([key, element]) => {
+        element.hidden = key !== language;
+      });
+
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+      document.title = isArabic ? 'شروط الخدمة | VitaeWrx' : 'VitaeWrx Terms of Service';
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+  </script>
+</body>
+</html>
